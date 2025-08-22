@@ -1,0 +1,39 @@
+version: "3.8"
+services:
+  backend:
+    build: ./packages/backend
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+    env_file:
+      - ./packages/backend/.env
+
+  frontend:
+    build: ./packages/web
+    ports:
+      - "3000:3000"
+
+  admin:
+    build: ./packages/admin
+    ports:
+      - "3001:3000"
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: myapp
+    ports:
+      - "5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
